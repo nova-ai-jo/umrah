@@ -11,7 +11,9 @@
 <meta property="og:url" content="https://nova-ai-jo.github.io/umrah/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#012f29">
-<link rel="icon" href="img/logo.jpg">
+<link rel="icon" href="img/mark-192.png">
+<link rel="apple-touch-icon" href="img/mark-192.png">
+<link rel="preload" as="image" href="img/hero-card@2x.webp" imagesrcset="img/hero-card.webp 740w, img/hero-card@2x.webp 1480w" imagesizes="(max-width:900px) 92vw, 560px">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -41,20 +43,25 @@
   header{position:absolute;inset:0 0 auto;z-index:5;padding:1rem 0}
   header .wrap{display:flex;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none}
-  .brand img{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid rgba(217,178,95,.5)}
+  .brand img{width:52px;height:52px;border-radius:14px;display:block;box-shadow:0 0 0 1px rgba(217,178,95,.55),0 6px 18px rgba(0,0,0,.25)}
   .brand b{display:block;font-size:1.05rem;font-weight:600}
   .brand small{display:block;font-size:.8rem;color:var(--gold-2);opacity:.9}
   .head-cta{font-size:.95rem;padding:.6rem 1.3rem}
 
   /* Hero */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--green)}
-  .hero-bg{position:absolute;inset:0;background:url(img/kaaba.webp) center 30%/cover no-repeat;transform:scale(1.04);animation:drift 18s ease-in-out infinite alternate}
-  @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,47,41,.55) 0%,rgba(1,47,41,.15) 35%,rgba(1,47,41,.85) 70%,var(--green) 100%)}
-  .hero-in{position:relative;z-index:2;padding:8rem 0 4.5rem;text-align:center}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--green)}
+  .hero-bg{position:absolute;inset:-40px;background:url(img/hero-bg.webp) center/cover no-repeat;filter:saturate(1.1)}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(1,47,41,.55),rgba(1,47,41,.92) 70%),linear-gradient(180deg,rgba(1,47,41,.2),var(--green))}
+  .hero-in{position:relative;z-index:2;padding:7.5rem 0 4rem;display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
+  .hero-text{text-align:right}
+  .hero-card{margin:0;position:relative;border-radius:26px;padding:6px;background:linear-gradient(145deg,var(--gold-2),rgba(217,178,95,.35) 40%,var(--gold));box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .hero-card .frame{border-radius:21px;overflow:hidden;aspect-ratio:740/423;background:#0b3a33}
+  .hero-card img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%;animation:drift 20s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:scale(1.06)}}
+  .hero-card figcaption{position:absolute;inset:auto 1rem -1.1rem auto;background:var(--green);color:var(--gold-2);border:1px solid rgba(217,178,95,.6);border-radius:999px;padding:.35rem 1rem;font-size:.9rem;box-shadow:0 8px 20px rgba(0,0,0,.3)}
   .eyebrow{display:inline-block;font-size:.95rem;color:var(--gold-2);border:1px solid rgba(217,178,95,.55);border-radius:999px;padding:.3rem 1rem;margin-bottom:1.2rem;background:rgba(1,47,41,.4);backdrop-filter:blur(6px)}
-  .hero h1{font-size:clamp(2.2rem,6.5vw,4.2rem);line-height:1.25;font-weight:700;margin-bottom:1rem;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-  .hero p.lead{font-size:clamp(1.1rem,2.6vw,1.35rem);max-width:640px;margin:0 auto 2rem;color:#eef3ef}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.25;font-weight:700;margin-bottom:1rem;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .hero p.lead{font-size:clamp(1.1rem,2.6vw,1.35rem);max-width:560px;margin:0 0 2rem;color:#eef3ef}
   .hero .note{margin-top:1rem;font-size:.95rem;color:#cfe0da}
 
   /* Sections */
@@ -168,7 +175,38 @@
   .bot-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,178,95,.22)}
   .bot-form button{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--green);display:grid;place-items:center}
   .bot-form button svg{width:22px;height:22px;stroke:var(--gold-2)}
-  @media (max-width:640px){.msg{max-width:94%}.bot-log{height:60vh}}
+  @media (max-width:640px){.msg{max-width:94%}}
+  /* Floating assistant */
+  .chat-fab{position:fixed;left:1.2rem;bottom:1.2rem;z-index:40;display:flex;align-items:center;gap:.65rem;border:0;cursor:pointer;font:inherit;font-weight:600;color:var(--green);
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));padding:.4rem 1.2rem .4rem .45rem;border-radius:999px;box-shadow:0 14px 34px rgba(1,47,41,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:bottom .3s,transform .2s}
+  .chat-fab:hover{transform:translateY(-2px)}
+  .chat-fab:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+  .chat-fab img{width:46px;height:46px;border-radius:50%;display:block;border:2px solid var(--green)}
+  .chat-fab .dot{position:absolute;left:2.6rem;top:.45rem;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+  .chat-fab .pulse{position:absolute;inset:0;border-radius:999px;box-shadow:0 0 0 0 rgba(217,178,95,.6);animation:pulse 2.4s ease-out infinite;pointer-events:none}
+  @keyframes pulse{to{box-shadow:0 0 0 16px rgba(217,178,95,0)}}
+  body.chat-open .chat-fab{opacity:0;pointer-events:none}
+  .chat-tip{position:fixed;left:1.2rem;bottom:5.4rem;z-index:40;max-width:250px;background:#fff;color:var(--ink);border:1px solid #e7dbbb;border-radius:18px 18px 18px 6px;padding:.75rem 2.2rem .75rem 1rem;font-size:.95rem;box-shadow:0 14px 34px rgba(1,47,41,.18);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .35s,transform .35s,bottom .3s}
+  .chat-tip.show{opacity:1;transform:none;pointer-events:auto}
+  .chat-tip button{position:absolute;top:.35rem;right:.45rem;border:0;background:none;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--muted)}
+  .chat-panel{position:fixed;left:1.2rem;bottom:1.2rem;z-index:41;width:min(400px,calc(100vw - 2.4rem));height:min(640px,calc(100dvh - 2.4rem));
+    opacity:0;transform:translateY(16px) scale(.98);transform-origin:bottom left;pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .chat-panel.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .25s,transform .25s}
+  .chat-panel .botbox{height:100%;max-width:none;border-radius:24px;box-shadow:0 30px 80px rgba(1,47,41,.35)}
+  .chat-panel .bot-log{height:auto;flex:1;min-height:0}
+  .bot-head .x{margin-inline-start:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+  .bot-head .x:focus-visible{outline:2px solid var(--gold-2)}
+  body.sticky-on .chat-fab{bottom:5.6rem}
+  body.sticky-on .chat-tip{bottom:9.8rem}
+  @media (max-width:640px){
+    .chat-fab{left:.9rem;padding:.35rem .35rem}
+    .chat-fab .lbl{display:none}
+    .chat-fab .dot{left:2.35rem;top:.3rem}
+    .chat-tip{left:.9rem}
+    .chat-panel{inset:0;left:0;bottom:0;width:100%;height:100dvh}
+    .chat-panel .botbox{border-radius:0;border:0}
+  }
+  @media (prefers-reduced-motion:reduce){.chat-fab .pulse{animation:none}}
 
   /* Footer */
   footer{background:var(--green);color:#cfe0da;padding:3rem 0 6.5rem;text-align:center}
@@ -191,6 +229,11 @@
   @media (max-width:900px){
     .steps{grid-template-columns:repeat(2,1fr)}
     .why-grid{grid-template-columns:1fr}
+    .hero{min-height:auto}
+    .hero-in{grid-template-columns:1fr;gap:2.2rem;padding:6.4rem 0 3.4rem}
+    .hero-card{order:-1;max-width:620px;margin:0 auto;width:100%}
+    .hero-text{text-align:center}
+    .hero p.lead{margin:0 auto 1.8rem}
   }
   @media (max-width:640px){
     section{padding:3.8rem 0}
@@ -202,11 +245,9 @@
     .form-card{padding:1.8rem 1.2rem}
     .banner::after{background:linear-gradient(180deg,rgba(1,47,41,.1) 20%,rgba(1,47,41,.9))}
     .banner .wrap{align-items:flex-end;padding-bottom:1.6rem}
-    .hero{min-height:92svh}
-    .hero-bg{background-position:50% 60%}
   }
   @media (prefers-reduced-motion:reduce){
-    .hero-bg{animation:none}
+    .hero-card img{animation:none}
     .rv{opacity:1;transform:none;transition:none}
     html{scroll-behavior:auto}
   }
@@ -217,7 +258,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="مبادرة الهدي المحمدي">
-      <img src="img/logo.jpg" alt="">
+      <img src="img/mark-192.webp" alt="" width="52" height="52">
       <span><b>مبادرة الهدي المحمدي</b><small>عمرة بالتقسيط</small></span>
     </a>
     <a class="btn head-cta" href="#register">سجّل اهتمامك</a>
@@ -227,15 +268,21 @@
 <main id="top">
   <!-- Hero -->
   <section class="hero" aria-label="الرئيسية">
-    <div class="hero-bg" role="img" aria-label="الكعبة المشرفة والمعتمرين حولها"></div>
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <span class="eyebrow">من الأردن إلى بيت الله الحرام</span>
-      <h1>لا تأجّل أمنية<br><span class="gold-text">زيارة بيت الله الحرام</span></h1>
-      <p class="lead">عمرة بالتقسيط وبشروط ميسرة. سجّل اهتمامك بدقيقة، واحنا بنتواصل معك ونشرحلك كل إشي.</p>
-      <a class="btn" href="#register">سجّل اهتمامك الآن
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-      </a>
-      <p class="note">تسجيل الاهتمام مجاني وما بيلزمك بإشي</p>
+      <div class="hero-text">
+        <span class="eyebrow">من الأردن إلى بيت الله الحرام</span>
+        <h1>لا تأجّل أمنية<br><span class="gold-text">زيارة بيت الله الحرام</span></h1>
+        <p class="lead">عمرة بالتقسيط وبشروط ميسرة. سجّل اهتمامك بدقيقة، واحنا بنتواصل معك ونشرحلك كل إشي.</p>
+        <a class="btn" href="#register">سجّل اهتمامك الآن
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <p class="note">تسجيل الاهتمام مجاني وما بيلزمك بإشي</p>
+      </div>
+      <figure class="hero-card">
+        <div class="frame"><img src="img/hero-card.webp" srcset="img/hero-card.webp 740w, img/hero-card@2x.webp 1480w" sizes="(max-width:900px) 92vw, 560px" width="740" height="423" alt="الكعبة المشرفة والمعتمرين حولها" fetchpriority="high" decoding="async"></div>
+        <figcaption>عمرة رمضان بالتقسيط</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -390,23 +437,12 @@
     <div class="wrap">
       <div class="title rv">
         <h2>عندك سؤال؟ اسأل مساعدنا</h2>
-        <p>الأسعار، التقسيط، الشروط، الأوراق، والسفر… اسأل باللي ببالك</p>
+        <p>الأسعار، التقسيط، الشروط، الأوراق، والسفر… المساعد موجود تحت بالزاوية طول ما إنت بتتصفح</p>
         <div class="orn">✦</div>
       </div>
-      <div class="botbox rv">
-        <div class="bot-head">
-          <img src="img/logo.jpg" alt="">
-          <div><b>مساعد مبادرة الهدي المحمدي</b><small>جاهز يجاوبك</small></div>
-        </div>
-        <div class="bot-log" id="bot-log" role="log" aria-live="polite" aria-label="المحادثة"></div>
-        <div class="bot-chips" id="bot-chips" aria-label="أسئلة مقترحة"></div>
-        <form class="bot-form" id="bot-form" autocomplete="off">
-          <label for="bot-input" class="hp">اكتب سؤالك</label>
-          <input id="bot-input" type="text" placeholder="اكتب سؤالك هون… مثلًا: كم السعر؟" maxlength="200">
-          <button type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
-        </form>
-      </div>
-      <p style="text-align:center;margin-top:2.4rem"><a class="btn" href="#register">سجّل اهتمامك الآن</a></p>
+      <p style="text-align:center;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center">
+        <button type="button" class="btn" data-open-chat>اسأل المساعد الآن</button>
+      </p>
     </div>
   </section>
 </main>
@@ -427,6 +463,27 @@
   </div>
 </footer>
 
+<button type="button" class="chat-fab" id="chat-fab" aria-controls="chat-panel" aria-expanded="false" aria-label="افتح مساعد مبادرة الهدي المحمدي">
+  <span class="pulse"></span><img src="img/mark-96.webp" alt="" width="46" height="46"><span class="dot"></span><span class="lbl">عندك سؤال؟ اسألني</span>
+</button>
+<div class="chat-tip" id="chat-tip" role="status">السلام عليكم 👋 بتحب تعرف الأسعار أو طريقة التقسيط؟ اسألني هون<button type="button" aria-label="إخفاء">×</button></div>
+<div class="chat-panel" id="chat-panel">
+      <div class="botbox" role="dialog" aria-label="مساعد مبادرة الهدي المحمدي">
+    <div class="bot-head">
+      <img src="img/mark-96.webp" alt="" width="44" height="44">
+      <div><b>مساعد مبادرة الهدي المحمدي</b><small>جاهز يجاوبك</small></div>
+      <button type="button" class="x" id="chat-close" aria-label="سكّر المحادثة">×</button>
+    </div>
+    <div class="bot-log" id="bot-log" role="log" aria-live="polite" aria-label="المحادثة"></div>
+    <div class="bot-chips" id="bot-chips" aria-label="أسئلة مقترحة"></div>
+    <form class="bot-form" id="bot-form" autocomplete="off">
+      <label for="bot-input" class="hp">اكتب سؤالك</label>
+      <input id="bot-input" type="text" placeholder="اكتب سؤالك هون… مثلًا: كم السعر؟" maxlength="200">
+      <button type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+    </form>
+  </div>
+</div>
+
 <div class="sticky" id="sticky"><a class="btn" href="#register">سجّل اهتمامك الآن</a></div>
 
 <script>
@@ -436,9 +493,25 @@
 
   // Sticky CTA: show after hero, hide near the form
   const sticky = document.getElementById('sticky'), reg = document.getElementById('register'), hero = document.querySelector('.hero');
-  let heroOut = false, formIn = false, botIn = false;
-  const upd = () => sticky.classList.toggle('show', heroOut && !formIn && !botIn);
-  new IntersectionObserver(([e]) => { botIn = e.isIntersecting; upd(); }, { threshold: .05 }).observe(document.getElementById('ask'));
+  let heroOut = false, formIn = false, chatOpen = false;
+  const upd = () => { const on = heroOut && !formIn && !chatOpen; sticky.classList.toggle('show', on); document.body.classList.toggle('sticky-on', on && matchMedia('(max-width:640px)').matches); };
+
+  // Floating assistant
+  const fab = document.getElementById('chat-fab'), panel = document.getElementById('chat-panel'), tip = document.getElementById('chat-tip');
+  const setChat = open => {
+    chatOpen = open; panel.classList.toggle('open', open); document.body.classList.toggle('chat-open', open);
+    fab.setAttribute('aria-expanded', open); tip.classList.remove('show'); upd();
+    if (open) { if (!matchMedia('(pointer:coarse)').matches) setTimeout(() => document.getElementById('bot-input').focus(), 260); }
+    else fab.focus({ preventScroll: true });
+  };
+  fab.addEventListener('click', () => setChat(true));
+  document.getElementById('chat-close').addEventListener('click', () => setChat(false));
+  document.querySelectorAll('[data-open-chat]').forEach(b => b.addEventListener('click', () => setChat(true)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && chatOpen) setChat(false); });
+  document.getElementById('bot-log').addEventListener('click', e => { if (e.target.closest('.bot-cta')) setChat(false); });
+  tip.querySelector('button').addEventListener('click', () => { tip.classList.remove('show'); sessionStorage.setItem('tipDone', 1); });
+  tip.addEventListener('click', e => { if (e.target === tip) setChat(true); });
+  if (!sessionStorage.getItem('tipDone')) setTimeout(() => { if (!chatOpen) { tip.classList.add('show'); sessionStorage.setItem('tipDone', 1); setTimeout(() => tip.classList.remove('show'), 9000); } }, 6000);
   new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }, { threshold: .1 }).observe(hero);
   new IntersectionObserver(([e]) => { formIn = e.isIntersecting; upd(); }, { threshold: .05 }).observe(reg);
 
@@ -493,6 +566,6 @@
     }
   });
 </script>
-<script src="bot.js?v=2" defer></script>
+<script src="bot.js?v=3" defer></script>
 </body>
 </html>
