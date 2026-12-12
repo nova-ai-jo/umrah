@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مبادرة الهدي المحمدي | عمرة بالتقسيط</title>
+<meta name="description" content="عمرة بالتقسيط وبشروط ميسرة من الأردن. سجّل اهتمامك، واحنا بنتواصل معك ونشرحلك كل التفاصيل.">
+<meta property="og:title" content="مبادرة الهدي المحمدي | عمرة بالتقسيط">
+<meta property="og:description" content="سجّل اهتمامك، واحنا بنتواصل معك ونشرحلك كل التفاصيل.">
+<meta property="og:image" content="img/kaaba.webp">
+<meta name="theme-color" content="#012f29">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#012f29; --green-2:#03463c; --green-3:#0b5a4c;
+    --gold:#d9b25f; --gold-2:#f3dc96; --gold-dark:#a8823a;
+    --cream:#fbf6e9; --ink:#14231f; --muted:#5d6b66;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{overflow-x:clip;font-family:"Readex Pro",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+  .gold-text{background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-dark));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:inherit;font-weight:600;font-size:1.1rem;
+    padding:1rem 2rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;color:var(--green);
+    background:linear-gradient(180deg,var(--gold-2),var(--gold) 70%);box-shadow:0 8px 24px rgba(217,178,95,.35),inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .2s ease,box-shadow .2s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(217,178,95,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+  /* Header */
+  header{position:absolute;inset:0 0 auto;z-index:5;padding:1rem 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none}
+  .brand img{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid rgba(217,178,95,.5)}
+  .brand b{display:block;font-size:1.05rem;font-weight:600}
+  .brand small{display:block;font-size:.8rem;color:var(--gold-2);opacity:.9}
+  .head-cta{font-size:.95rem;padding:.6rem 1.3rem}
+
+  /* Hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--green)}
+  .hero-bg{position:absolute;inset:0;background:url(img/kaaba.webp) center 30%/cover no-repeat;transform:scale(1.04);animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,47,41,.55) 0%,rgba(1,47,41,.15) 35%,rgba(1,47,41,.85) 70%,var(--green) 100%)}
+  .hero-in{position:relative;z-index:2;padding:8rem 0 4.5rem;text-align:center}
+  .eyebrow{display:inline-block;font-size:.95rem;color:var(--gold-2);border:1px solid rgba(217,178,95,.55);border-radius:999px;padding:.3rem 1rem;margin-bottom:1.2rem;background:rgba(1,47,41,.4);backdrop-filter:blur(6px)}
+  .hero h1{font-size:clamp(2.2rem,6.5vw,4.2rem);line-height:1.25;font-weight:700;margin-bottom:1rem;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .hero p.lead{font-size:clamp(1.1rem,2.6vw,1.35rem);max-width:640px;margin:0 auto 2rem;color:#eef3ef}
+  .hero .note{margin-top:1rem;font-size:.95rem;color:#cfe0da}
+
+  /* Sections */
+  section{padding:5rem 0}
+  .title{text-align:center;margin-bottom:2.8rem}
+  .title h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.35;color:var(--green);font-weight:700}
+  .title p{color:var(--muted);font-size:1.1rem;margin-top:.5rem}
+  .orn{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:.8rem auto 0;color:var(--gold)}
+  .orn::before,.orn::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .orn::after{transform:scaleX(-1)}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+  .step{background:#fff;border:1px solid #ece3cc;border-radius:var(--r);padding:1.8rem 1.3rem;text-align:center;position:relative;box-shadow:0 6px 24px rgba(1,47,41,.06)}
+  .step .num{width:54px;height:54px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;font-weight:700;
+    color:var(--gold-2);background:radial-gradient(circle at 30% 30%,var(--green-3),var(--green));border:2px solid var(--gold)}
+  .step h3{font-size:1.15rem;color:var(--green);margin-bottom:.3rem}
+  .step p{color:var(--muted);font-size:.98rem}
+
+  /* Why us */
+  .why{background:var(--green);color:#fff;position:relative;overflow:hidden}
+  .why::before{content:"";position:absolute;inset:0;opacity:.08;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d9b25f' stroke-width='1.2'%3E%3Cpath d='M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");background-size:80px}
+  .why .wrap{position:relative;z-index:1}
+  .why .title h2{color:#fff}
+  .why .title p{color:#cfe0da}
+  .why-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center;position:relative}
+  .why-img{border-radius:24px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.35);aspect-ratio:660/540}
+  .why-img img{width:100%;height:100%;object-fit:cover}
+  .feats{display:grid;gap:1rem}
+  .feat{display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(217,178,95,.3);border-radius:var(--r);padding:1.1rem 1.2rem}
+  .feat .ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(217,178,95,.15);border:1.5px solid var(--gold)}
+  .feat .ic svg{width:24px;height:24px;stroke:var(--gold-2)}
+  .feat h3{font-size:1.1rem;color:var(--gold-2);font-weight:600}
+  .feat p{color:#dbe7e3;font-size:.98rem}
+
+  /* Banner */
+  .banner{padding:0;position:relative;height:clamp(260px,42vw,440px);background:url(img/dua.webp) center/cover no-repeat}
+  .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,47,41,.1) 30%,rgba(1,47,41,.85))}
+  .banner .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center}
+  .banner blockquote{max-width:460px;color:#fff;font-size:clamp(1.4rem,3.6vw,2.2rem);font-weight:600;line-height:1.5}
+  .banner blockquote small{display:block;font-size:1rem;font-weight:400;color:var(--gold-2);margin-top:.6rem}
+
+  /* Form */
+  .form-sec{background:linear-gradient(180deg,var(--cream),#f3ead2)}
+  .form-card{max-width:620px;margin:0 auto;background:#fff;border-radius:26px;padding:2.4rem 2rem;border:1px solid #e7dbbb;box-shadow:0 24px 60px rgba(1,47,41,.12);position:relative}
+  .form-card::before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1.5px;background:linear-gradient(160deg,var(--gold-2),transparent 40%,transparent 60%,var(--gold));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .field{margin-bottom:1.2rem}
+  .field label,.field legend{display:block;font-weight:600;color:var(--green);margin-bottom:.45rem;font-size:1.02rem}
+  .field .opt{font-weight:400;color:var(--muted);font-size:.88rem}
+  .field input,.field select{width:100%;font:inherit;font-size:1.05rem;padding:.9rem 1rem;border-radius:14px;border:1.5px solid #ddd3bb;background:#fffdf8;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,178,95,.22)}
+  .field input[type=tel]{direction:ltr;text-align:right}
+  .phone{display:flex;gap:.5rem;direction:ltr}
+  .phone span{flex:none;display:grid;place-items:center;padding:0 .9rem;border-radius:14px;border:1.5px solid #ddd3bb;background:#f6f0e0;font-weight:600;color:var(--green)}
+  fieldset{border:0}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+  .chips label{margin:0;font-weight:500;color:var(--ink);cursor:pointer}
+  .field .chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;border:0}
+  .chips span{display:inline-block;padding:.6rem 1.1rem;border-radius:999px;border:1.5px solid #ddd3bb;background:#fffdf8;transition:all .2s}
+  .chips input:checked+span{background:var(--green);color:var(--gold-2);border-color:var(--green)}
+  .chips input:focus-visible+span{box-shadow:0 0 0 4px rgba(217,178,95,.35)}
+  .err{display:none;color:#b3261e;font-size:.9rem;margin-top:.35rem}
+  .field.bad .err{display:block}
+  .field.bad input{border-color:#b3261e}
+  .form-card .btn{width:100%;font-size:1.2rem;margin-top:.4rem}
+  .form-card .btn[disabled]{opacity:.7;cursor:wait}
+  .privacy{text-align:center;color:var(--muted);font-size:.9rem;margin-top:1rem}
+  .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .done{display:none;text-align:center;padding:1rem 0}
+  .done .check{width:86px;height:86px;margin:0 auto 1.2rem;border-radius:50%;display:grid;place-items:center;background:var(--green);border:3px solid var(--gold);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+  .done .check svg{width:42px;height:42px;stroke:var(--gold-2);stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .3s forwards}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .done h3{font-size:1.6rem;color:var(--green);margin-bottom:.4rem}
+  .done p{color:var(--muted);font-size:1.08rem}
+  .sent .form-body{display:none}
+  .sent .done{display:block}
+
+  /* Bot */
+  .botbox{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e7dbbb;border-radius:26px;box-shadow:0 24px 60px rgba(1,47,41,.10);overflow:hidden;display:flex;flex-direction:column}
+  .bot-head{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:var(--green);color:#fff}
+  .bot-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+  .bot-head b{display:block;font-weight:600}
+  .bot-head small{display:flex;align-items:center;gap:.35rem;color:#bfe3d6;font-size:.82rem}
+  .bot-head small::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80}
+  .bot-log{height:min(440px,58vh);overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem;background:#fbf8ef;scroll-behavior:smooth}
+  .msg{max-width:86%;padding:.75rem 1rem;border-radius:18px;font-size:1rem;line-height:1.75;animation:msgin .25s ease}
+  @keyframes msgin{from{opacity:0;transform:translateY(6px)}}
+  .msg.bot{align-self:flex-start;background:#fff;border:1px solid #ece3cc;border-start-start-radius:6px}
+  .msg.me{align-self:flex-end;background:var(--green);color:#fff;border-start-end-radius:6px}
+  .msg ul,.msg ol{padding-inline-start:1.2rem;margin:.3rem 0}
+  .msg b{color:var(--green)}
+  .msg.me b{color:inherit}
+  .bot-cards{display:grid;gap:.5rem;margin:.5rem 0}
+  .bot-cards div{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.6rem .8rem;border-radius:12px;background:#f6f0e0;border:1px solid #e7dbbb}
+  .bot-cards span{font-weight:700;color:var(--gold-dark);white-space:nowrap}
+  .bot-cta{display:block;margin-top:.7rem;font:inherit;font-weight:600;font-size:.95rem;border:0;cursor:pointer;border-radius:999px;padding:.55rem 1.1rem;color:var(--green);background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+  .dots{display:inline-flex;gap:4px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--gold-dark);animation:blink 1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{50%{opacity:.25}}
+  .bot-chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 1.2rem;border-top:1px solid #f0e8d3;background:#fff}
+  .chip{font:inherit;font-size:.92rem;cursor:pointer;border-radius:999px;padding:.45rem .95rem;border:1.5px solid var(--gold);background:#fffdf6;color:var(--green);transition:background .2s}
+  .chip:hover{background:#f6ecd0}
+  .chip.ghost{border-style:dashed;color:var(--muted)}
+  .bot-form{display:flex;gap:.5rem;padding:.8rem 1.2rem 1rem;background:#fff}
+  .bot-form input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.8rem 1rem;border-radius:999px;border:1.5px solid #ddd3bb;background:#fffdf8}
+  .bot-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,178,95,.22)}
+  .bot-form button{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--green);display:grid;place-items:center}
+  .bot-form button svg{width:22px;height:22px;stroke:var(--gold-2)}
+  @media (max-width:640px){.msg{max-width:94%}.bot-log{height:60vh}}
+
+  /* Footer */
+  footer{background:var(--green);color:#cfe0da;padding:3rem 0 6.5rem;text-align:center}
+  footer img{width:120px;margin:0 auto 1rem;border-radius:16px}
+  .social{display:flex;justify-content:center;gap:.8rem;margin:1rem 0}
+  .social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold-2);transition:background .2s}
+  .social a:hover{background:rgba(217,178,95,.18)}
+  .social svg{width:22px;height:22px;fill:currentColor}
+  footer small{display:block;font-size:.85rem;opacity:.75}
+
+  /* Sticky mobile CTA */
+  .sticky{position:fixed;inset:auto 0 0;z-index:20;padding:.8rem 4%;background:linear-gradient(180deg,transparent,rgba(1,47,41,.95) 35%);display:none;transform:translateY(110%);transition:transform .3s}
+  .sticky.show{transform:none}
+  .sticky .btn{width:100%}
+
+  /* Reveal */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    section{padding:3.8rem 0}
+    .head-cta{display:none}
+    .sticky{display:block}
+    .steps{grid-template-columns:1fr}
+    .step{display:flex;gap:1rem;text-align:right;align-items:center;padding:1.1rem}
+    .step .num{margin:0;flex:none}
+    .form-card{padding:1.8rem 1.2rem}
+    .banner::after{background:linear-gradient(180deg,rgba(1,47,41,.1) 20%,rgba(1,47,41,.9))}
+    .banner .wrap{align-items:flex-end;padding-bottom:1.6rem}
+    .hero{min-height:92svh}
+    .hero-bg{background-position:50% 60%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-bg{animation:none}
+    .rv{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="مبادرة الهدي المحمدي">
+      <img src="img/logo.jpg" alt="">
+      <span><b>مبادرة الهدي المحمدي</b><small>عمرة بالتقسيط</small></span>
+    </a>
+    <a class="btn head-cta" href="#register">سجّل اهتمامك</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" aria-label="الرئيسية">
+    <div class="hero-bg" role="img" aria-label="الكعبة المشرفة والمعتمرين حولها"></div>
+    <div class="wrap hero-in">
+      <span class="eyebrow">من الأردن إلى بيت الله الحرام</span>
+      <h1>لا تأجّل أمنية<br><span class="gold-text">زيارة بيت الله الحرام</span></h1>
+      <p class="lead">عمرة بالتقسيط وبشروط ميسرة. سجّل اهتمامك بدقيقة، واحنا بنتواصل معك ونشرحلك كل إشي.</p>
+      <a class="btn" href="#register">سجّل اهتمامك الآن
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <p class="note">تسجيل الاهتمام مجاني وما بيلزمك بإشي</p>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section id="how">
+    <div class="wrap">
+      <div class="title rv">
+        <h2>كيف بتمشي الأمور؟</h2>
+        <p>أربع خطوات بسيطة، وأول خطوة عليك والباقي علينا</p>
+        <div class="orn">✦</div>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="num">1</div><div><h3>سجّل اهتمامك</h3><p>اكتب اسمك ورقم تلفونك بالفورم تحت.</p></div></div>
+        <div class="step rv"><div class="num">2</div><div><h3>بنتصل فيك</h3><p>فريقنا بيتواصل معك ويشرحلك التفاصيل.</p></div></div>
+        <div class="step rv"><div class="num">3</div><div><h3>بتختار برنامجك</h3><p>بتختار برنامج العمرة اللي بناسبك.</p></div></div>
+        <div class="step rv"><div class="num">4</div><div><h3>بتقسّط براحتك</h3><p>تقسيط مريح وبشروط واضحة.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="why">
+    <div class="wrap">
+      <div class="title rv">
+        <h2>أهدي والديك <span class="gold-text">رحلة العمر</span></h2>
+        <p>عمرة إلك، أو لوالديك، أو لكل العيلة</p>
+        <div class="orn">✦</div>
+      </div>
+      <div class="why-grid">
+        <div class="why-img rv"><img src="img/family.webp" alt="أب يحضن ابنه بلباس الإحرام أمام الحرم" loading="lazy" width="660" height="540"></div>
+        <div class="feats">
+          <div class="feat rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></div>
+            <div><h3>أقساط مريحة</h3><p>بتدفع على دفعات بتناسب دخلك، بدون ما تحمل هم المبلغ كله مرة وحدة.</p></div>
+          </div>
+          <div class="feat rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="8" r="2.4"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></div>
+            <div><h3>للأفراد والعائلات</h3><p>برامج بتناسب الكل: لحالك، مع والديك، أو مع كل العيلة.</p></div>
+          </div>
+          <div class="feat rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+            <div><h3>برامج موثوقة</h3><p>وثوقية ومصداقية، وكل الشروط واضحة قبل ما تبلّش.</p></div>
+          </div>
+          <div class="feat rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div>
+            <div><h3>متابعة وخدمة مستمرة</h3><p>معك من أول اتصال لحد ما ترجع بالسلامة، إن شاء الله.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner -->
+  <section class="banner" aria-label="شوقك للكعبة">
+    <div class="wrap">
+      <blockquote class="rv">شوقك للكعبة أكبر من أي مسافة<small>لبيك اللهم لبيك</small></blockquote>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="form-sec" id="register">
+    <div class="wrap">
+      <div class="title rv">
+        <h2>سجّل اهتمامك الآن</h2>
+        <p>عبّي الفورم، واحنا بنتواصل معك قريبًا</p>
+        <div class="orn">✦</div>
+      </div>
+
+      <div class="form-card rv" id="card">
+        <form class="form-body" id="lead" name="umrah-interest" method="POST" novalidate>
+          <input type="hidden" name="source" id="source">
+          <p class="hp"><label>لا تعبّي هاد الحقل <input name="company" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="field" id="f-name">
+            <label for="name">الاسم</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="مثلًا: محمد أحمد" required>
+            <div class="err">اكتب اسمك لو سمحت</div>
+          </div>
+
+          <div class="field" id="f-phone">
+            <label for="phone">رقم التلفون (واتساب)</label>
+            <div class="phone">
+              <span>+962</span>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="7X XXX XXXX" required>
+            </div>
+            <div class="err">اكتب رقم أردني صحيح، مثل 0791234567</div>
+          </div>
+
+          <fieldset class="field">
+            <legend>أي برنامج بهمّك؟</legend>
+            <div class="chips">
+              <label><input type="radio" name="program" value="العشر الأوائل"><span>العشر الأوائل من رمضان</span></label>
+              <label><input type="radio" name="program" value="العشر الأواخر"><span>العشر الأواخر من رمضان</span></label>
+              <label><input type="radio" name="program" value="مش متأكد" checked><span>مش متأكد</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="city">المدينة <span class="opt">(اختياري)</span></label>
+            <select id="city" name="city">
+              <option value="">اختار مدينتك</option>
+              <option>عمّان</option><option>إربد</option><option>الزرقاء</option><option>السلط</option>
+              <option>مادبا</option><option>جرش</option><option>عجلون</option><option>المفرق</option>
+              <option>الكرك</option><option>الطفيلة</option><option>معان</option><option>العقبة</option>
+              <option>مدينة ثانية</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>العمرة لمين؟</legend>
+            <div class="chips">
+              <label><input type="radio" name="for" value="إلي" checked><span>إلي</span></label>
+              <label><input type="radio" name="for" value="لوالديّ"><span>لوالديّ</span></label>
+              <label><input type="radio" name="for" value="لعيلتي"><span>لعيلتي</span></label>
+              <label><input type="radio" name="for" value="لشخص ثاني"><span>لشخص ثاني</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="count">كم شخص؟</label>
+            <select id="count" name="count">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6+">6 أو أكثر</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>أحسن وقت نتصل فيك</legend>
+            <div class="chips">
+              <label><input type="radio" name="time" value="أي وقت" checked><span>أي وقت</span></label>
+              <label><input type="radio" name="time" value="الصبح"><span>الصبح</span></label>
+              <label><input type="radio" name="time" value="بعد الظهر"><span>بعد الظهر</span></label>
+              <label><input type="radio" name="time" value="المسا"><span>المسا</span></label>
+            </div>
+          </fieldset>
+
+          <button class="btn" type="submit" id="send">أرسل طلبي</button>
+          <p class="privacy">🔒 معلوماتك بتضل عنا، وبنستخدمها بس عشان نتواصل معك.</p>
+          <p class="err" id="net-err" style="text-align:center">صار في مشكلة بالإرسال، جرّب كمان مرة.</p>
+        </form>
+
+        <div class="done" role="status" aria-live="polite">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>وصلنا طلبك، الله يكتبلك الزيارة</h3>
+          <p>فريق مبادرة الهدي المحمدي رح يتواصل معك قريبًا على الرقم اللي كتبته ويشرحلك كل التفاصيل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bot (أسئلة بتهمّك) -->
+  <section id="ask">
+    <div class="wrap">
+      <div class="title rv">
+        <h2>عندك سؤال؟ اسأل مساعدنا</h2>
+        <p>الأسعار، التقسيط، الشروط، الأوراق، والسفر… اسأل باللي ببالك</p>
+        <div class="orn">✦</div>
+      </div>
+      <div class="botbox rv">
+        <div class="bot-head">
+          <img src="img/logo.jpg" alt="">
+          <div><b>مساعد مبادرة الهدي المحمدي</b><small>جاهز يجاوبك</small></div>
+        </div>
+        <div class="bot-log" id="bot-log" role="log" aria-live="polite" aria-label="المحادثة"></div>
+        <div class="bot-chips" id="bot-chips" aria-label="أسئلة مقترحة"></div>
+        <form class="bot-form" id="bot-form" autocomplete="off">
+          <label for="bot-input" class="hp">اكتب سؤالك</label>
+          <input id="bot-input" type="text" placeholder="اكتب سؤالك هون… مثلًا: كم السعر؟" maxlength="200">
+          <button type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+        </form>
+      </div>
+      <p style="text-align:center;margin-top:2.4rem"><a class="btn" href="#register">سجّل اهتمامك الآن</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.jpg" alt="شعار مبادرة الهدي المحمدي" loading="lazy" width="120" height="106">
+    <p>مبادرة الهدي المحمدي — عمرة بالتقسيط وبشروط ميسرة</p>
+    <div class="social">
+      <a href="https://www.instagram.com/alhadyalmohammedy/" target="_blank" rel="noopener" aria-label="إنستغرام">
+        <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c-2.7 0-3 0-4 .1-1 0-1.8.2-2.4.5-.7.3-1.2.6-1.8 1.2S2.9 5 2.6 5.6c-.3.6-.5 1.4-.5 2.4-.1 1-.1 1.3-.1 4s0 3 .1 4c0 1 .2 1.8.5 2.4.3.7.6 1.2 1.2 1.8s1.1.9 1.8 1.2c.6.3 1.4.5 2.4.5 1 .1 1.3.1 4 .1s3 0 4-.1c1 0 1.8-.2 2.4-.5.7-.3 1.2-.6 1.8-1.2s.9-1.1 1.2-1.8c.3-.6.5-1.4.5-2.4.1-1 .1-1.3.1-4s0-3-.1-4c0-1-.2-1.8-.5-2.4-.3-.7-.6-1.2-1.2-1.8S19 2.9 18.4 2.6c-.6-.3-1.4-.5-2.4-.5-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1.9 0 1.5.2 1.8.3.5.2.8.4 1.1.7.3.3.6.7.7 1.1.1.3.3.9.3 1.8.1 1 .1 1.3.1 4s0 2.9-.1 4c0 .9-.2 1.5-.3 1.8-.2.5-.4.8-.7 1.1-.3.3-.7.6-1.1.7-.3.1-.9.3-1.8.3-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-.9 0-1.5-.2-1.8-.3-.5-.2-.8-.4-1.1-.7-.3-.3-.6-.7-.7-1.1-.1-.3-.3-.9-.3-1.8C4 15 4 14.6 4 12s0-2.9.1-4c0-.9.2-1.5.3-1.8.2-.5.4-.8.7-1.1.3-.3.7-.6 1.1-.7.3-.1.9-.3 1.8-.3 1-.1 1.4-.1 4-.1z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61597600674413" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V13h2.8v8h3.1z"/></svg>
+      </a>
+    </div>
+    <small>© 2026 مبادرة الهدي المحمدي</small>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#register">سجّل اهتمامك الآن</a></div>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Sticky CTA: show after hero, hide near the form
+  const sticky = document.getElementById('sticky'), reg = document.getElementById('register'), hero = document.querySelector('.hero');
+  let heroOut = false, formIn = false, botIn = false;
+  const upd = () => sticky.classList.toggle('show', heroOut && !formIn && !botIn);
+  new IntersectionObserver(([e]) => { botIn = e.isIntersecting; upd(); }, { threshold: .05 }).observe(document.getElementById('ask'));
+  new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }, { threshold: .1 }).observe(hero);
+  new IntersectionObserver(([e]) => { formIn = e.isIntersecting; upd(); }, { threshold: .05 }).observe(reg);
+
+  // Form → Google Sheet (Apps Script web app). حط رابط الـ Web App هون بعد ما تنشره.
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxEeI-jA7nqXdajLM0kWUcgFeDQEcm-0qztLpxDCXzo8ktb38lia3TrvsZJSqZylt3V9g/exec';
+  // مصدر الزائر (من رابط الإعلان) عشان نعرف أي إعلان جاب العميل
+  const qs = new URLSearchParams(location.search);
+  document.getElementById('source').value = ['utm_source','utm_campaign','utm_content'].map(k => qs.get(k)).filter(Boolean).join(' / ') || (document.referrer ? new URL(document.referrer).hostname : 'مباشر');
+
+  const form = document.getElementById('lead'), card = document.getElementById('card'), btn = document.getElementById('send');
+  const toLatin = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const normPhone = v => {
+    let p = toLatin(v).replace(/\D/g, '');
+    if (p.startsWith('00962')) p = p.slice(5); else if (p.startsWith('962')) p = p.slice(3);
+    if (p.startsWith('0')) p = p.slice(1);
+    return p;
+  };
+  const phoneOk = p => /^7[789]\d{7}$/.test(p);
+
+  form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) f.classList.remove('bad'); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nameV = document.getElementById('name').value.trim();
+    const phoneEl = document.getElementById('phone'), p = normPhone(phoneEl.value);
+    let ok = true;
+    if (nameV.length < 2) { document.getElementById('f-name').classList.add('bad'); ok = false; }
+    if (!phoneOk(p)) { document.getElementById('f-phone').classList.add('bad'); ok = false; }
+    if (!ok) { form.querySelector('.bad input').focus(); return; }
+
+    const data = new FormData(form);
+    data.set('phone', '+962' + p);
+    btn.disabled = true; btn.textContent = 'عم نرسل…';
+    document.getElementById('net-err').style.display = 'none';
+    try {
+      if (!SHEET_URL) throw new Error('SHEET_URL not set');
+      const body = new URLSearchParams(data).toString();
+      try {
+        const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || 'sheet');
+      } catch (err) {
+        if (!(err instanceof TypeError)) throw err;
+        // بعض المتصفحات بتمنع قراءة رد جوجل (CORS): بنبعت بدون قراءة الرد
+        await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      }
+      card.classList.add('sent');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      document.getElementById('net-err').style.display = 'block';
+      btn.disabled = false; btn.textContent = 'أرسل طلبي';
+    }
+  });
+</script>
+<script src="bot.js?v=2" defer></script>
+</body>
+</html>
