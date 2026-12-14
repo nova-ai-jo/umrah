@@ -169,8 +169,8 @@
   .msg b{color:var(--green)}
   .msg.me b{color:inherit}
   .bot-cards{display:grid;gap:.5rem;margin:.5rem 0}
-  .bot-cards div{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.6rem .8rem;border-radius:12px;background:#f6f0e0;border:1px solid #e7dbbb}
-  .bot-cards span{font-weight:700;color:var(--gold-dark);white-space:nowrap}
+  .bot-cards div{display:flex;flex-direction:column;gap:.15rem;padding:.6rem .8rem;border-radius:12px;background:#f6f0e0;border:1px solid #e7dbbb}
+  .bot-cards span{font-weight:600;color:var(--gold-dark)}
   .bot-cta{display:block;margin-top:.7rem;font:inherit;font-weight:600;font-size:.95rem;border:0;cursor:pointer;border-radius:999px;padding:.55rem 1.1rem;color:var(--green);background:linear-gradient(180deg,var(--gold-2),var(--gold))}
   .dots{display:inline-flex;gap:4px}
   .dots i{width:7px;height:7px;border-radius:50%;background:var(--gold-dark);animation:blink 1s infinite}
@@ -307,7 +307,7 @@
           </a>
           <p class="note">تسجيل الاهتمام مجاني وما بيلزمك بإشي</p>
         </div>
-        <div class="hero-facts"><span><b>90</b>دينار دفعة أولى</span><span><b>6</b>أشهر تقسيط</span><span><b>8</b>ليالي بمكة</span></div>
+        <div class="hero-facts"><span><b>90</b>دينار دفعة أولى</span><span><b>6</b>دفعات للباقي</span><span><b>8</b>ليالي بمكة</span></div>
       </div>
     </div>
   </section>
@@ -400,8 +400,8 @@
           <fieldset class="field">
             <legend>أي برنامج بهمّك؟</legend>
             <div class="chips">
-              <label><input type="radio" name="program" value="العشر الأوائل أو الوسطى"><span>العشر الأوائل أو الوسطى من رمضان</span></label>
-              <label><input type="radio" name="program" value="العشر الأواخر"><span>العشر الأواخر من رمضان</span></label>
+              <label><input type="radio" name="program" value="عمرة رمضان"><span>عمرة رمضان</span></label>
+              <label><input type="radio" name="program" value="قبل رمضان أو بعده"><span>قبل رمضان أو بعده</span></label>
               <label><input type="radio" name="program" value="مش متأكد" checked><span>مش متأكد</span></label>
             </div>
           </fieldset>
@@ -592,6 +592,6 @@
     }
   });
 </script>
-<script src="bot.js?v=6" defer></script>
+<script src="bot.js?v=7" defer></script>
 </body>
 </html>
